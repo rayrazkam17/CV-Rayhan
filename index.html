@@ -239,6 +239,47 @@
     box-shadow: 0 0 8px rgba(255, 195, 0, 0.5);
   }
 
+
+  /* Project Experience */
+  .projects-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:24px;
+  }
+  .project-card {
+    background:var(--white);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:var(--shadow-soft);
+    border:1px solid var(--border);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .project-card:hover { transform:translateY(-7px); box-shadow:var(--shadow-hover); }
+  .project-image-wrap { aspect-ratio:16/9; background:var(--navy); overflow:hidden; }
+  .project-image { width:100%; height:100%; display:block; object-fit:cover; transition:transform .45s ease; }
+  .project-card:hover .project-image { transform:scale(1.035); }
+  .project-body { padding:25px 26px 28px; position:relative; }
+  .project-number {
+    position:absolute; right:22px; top:22px; width:38px; height:38px;
+    border-radius:12px; display:grid; place-items:center;
+    background:rgba(255,195,0,.15); color:var(--navy); font-size:12px; font-weight:900;
+  }
+  .project-body h3 { margin:0 55px 9px 0; color:var(--navy); font-size:20px; line-height:1.25; }
+  .project-stack { color:var(--yellow-hover); font-size:12px; font-weight:800; line-height:1.55; margin-bottom:12px; }
+  .project-body p { margin:0; color:var(--text-muted); font-size:14px; line-height:1.65; }
+  .project-note {
+    margin-top:18px; padding:12px 16px; border-radius:12px;
+    background:rgba(255,195,0,.08); color:rgba(255,255,255,.7); font-size:12px; line-height:1.55;
+  }
+  @media(max-width:850px){ .projects-grid{grid-template-columns:1fr;} }
+  @media print {
+    .projects-grid{grid-template-columns:1fr 1fr; gap:12px;}
+    .project-card{box-shadow:none;border:1px solid #ccc;break-inside:avoid;}
+    .project-body{padding:16px;}
+    .project-body h3{font-size:16px;}
+    .project-body p{font-size:11px;}
+  }
+
   /* List & Tags */
   .list { display: grid; gap: 12px; }
   .list-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--text-dark); }
@@ -309,7 +350,7 @@
       <a href="#profile">Profile</a>
       <a href="#education">Education</a>
       <a href="#keahlian">Keahlian</a>
-      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a><a href="#experience">Experience</a>
     </nav>
   </div>
 </header>
@@ -487,6 +528,188 @@
         <div class="skill-level"></div>
       </div>
     </div>
+  </div>
+</section>
+
+
+<section id="projects">
+  <div class="section-title">
+    <h2>Project Experience</h2>
+    <p>Selected technical projects — personal projects dan kontribusi CAKSA</p>
+  </div>
+  <div class="projects-grid">
+
+      <article class="project-card">
+        <div class="project-image-wrap"><img src="1 Thelove.id.jpg" alt="Ilustrasi Smart Attendance System" class="project-image"></div>
+        <div class="project-body">
+          <div class="project-number">01</div>
+          <h3>Smart Attendance System</h3>
+          <div class="project-stack">Flutter • Dart • Supabase • PostgreSQL • Camera</div>
+          <p>Web application absensi dengan check-in/check-out, autentikasi role admin/user, kamera, database, storage, dan RLS.</p>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-image-wrap"><img src="2 Thelove.id.jpeg" alt="Ilustrasi Vibra-Harvest" class="project-image"></div>
+        <div class="project-body">
+          <div class="project-number">02</div>
+          <h3>Line Follower Digital + Fire Fighter</h3>
+          <div class="project-stack">ESP32 • Driver Motor LN298N • IR Sensor • Thermal Sensor</div>
+          <p>KonsPengembangan robot line follower berbasis pembacaan sensor digital dengan logika keputusan untuk mengendalikan arah gerak dan motor, serta mendeteksi panas untuk memutar baling-baling pemadam api.</p>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-image-wrap"><img src="3 Thelove.id.jpeg" alt="Ilustrasi Automated Truck Weighing System" class="project-image"></div>
+        <div class="project-body">
+          <div class="project-number">03</div>
+          <h3>Line Follower Analog</h3>
+          <div class="project-stack"> Led + LDR • Transistor • H-Bridge</div>
+          <p>Pengembangan robot line follower berbasis pembacaan sensor analog untuk mendeteksi posisi garis dan menghasilkan respons kendali motor.</p>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-image-wrap"><img src="4 Thelove.id.jpeg" alt="Ilustrasi Automated Vehicle Access &amp; Driver Validation" class="project-image"></div>
+        <div class="project-body">
+          <div class="project-number">04</div>
+          <h3>Power Supply 3 Output</h3>
+          <div class="project-stack">Trafo no ct 1A • Full Wave Rectifier • Regulator 5V • Regulator 9V • Regulator 12V</div>
+          <p>Perancangan AC to DC Converter sebagai catu daya dengan tiga keluaran tegangan 5 Volt, 9 Volt, dan 12 Volt untuk kebutuhan beberapa level tegangan pada rangkaian elektronik.</p>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-image-wrap"><img src="5 Thelove.id.jpeg" alt="Ilustrasi Smart Home &amp; IoT Monitoring" class="project-image"></div>
+        <div class="project-body">
+          <div class="project-number">05</div>
+          <h3>Smart Home &amp; IoT Monitoring</h3>
+          <div class="project-stack">Arduino Uno • ESP8266 • Blynk • DHT11 • LDR • IR</div>
+          <p>Monitoring dan kontrol perangkat secara online dengan sensor lingkungan dan logika otomasi.</p>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-image-wrap"><img src="6 Thelove.id.jpeg" alt="Ilustrasi Forum Wisata &amp; Sistem Pemesanan Web" class="project-image"></div>
+        <div class="project-body">
+          <div class="project-number">06</div>
+          <h3>Forum Wisata &amp; Sistem Pemesanan Web</h3>
+          <div class="project-stack">PHP • MySQL • JavaScript • HTML • CSS • XAMPP</div>
+          <p>Aplikasi informasi dan pemesanan wisata dengan CRUD destinasi, jadwal perjalanan, dan data pemesanan.</p>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-image-wrap"><img src="7 Thelove.id.jpeg" alt="Ilustrasi Sistem Hadir RFID Berbasis Mikrokontroler" class="project-image"></div>
+        <div class="project-body">
+          <div class="project-number">07</div>
+          <h3>Sistem Hadir RFID Berbasis Mikrokontroler</h3>
+          <div class="project-stack">Arduino • RFID RC522 • LCD I2C • Database • IoT</div>
+          <p>Absensi otomatis menggunakan RFID untuk identifikasi dan pencatatan kehadiran.</p>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-image-wrap"><img src="8 Thelove.id.jpeg" alt="Ilustrasi Sistem Navigasi GPS Berbasis Mikrokontroler" class="project-image"></div>
+        <div class="project-body">
+          <div class="project-number">08</div>
+          <h3>Sistem Navigasi GPS Berbasis Mikrokontroler</h3>
+          <div class="project-stack">Arduino Uno • GPS NEO-6M • OLED • UART</div>
+          <p>Sistem navigasi sederhana yang mengolah koordinat GPS melalui UART dan menampilkannya pada OLED.</p>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-image-wrap"><img src="9 Thelove.id.jpeg" alt="Ilustrasi Sistem Kontrol Rem Fuzzy Berbasis FPGA" class="project-image"></div>
+        <div class="project-body">
+          <div class="project-number">09</div>
+          <h3>Sistem Kontrol Rem Fuzzy Berbasis FPGA</h3>
+          <div class="project-stack">VHDL • Xilinx Spartan • FPGA • Fuzzy Logic</div>
+          <p>Kontrol pengereman berbasis logika fuzzy dengan parameter jarak dan kecepatan kendaraan.</p>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-image-wrap"><img src="10 Thelove.id.jpeg" alt="Ilustrasi Sistem Traffic Light Berbasis FPGA" class="project-image"></div>
+        <div class="project-body">
+          <div class="project-number">10</div>
+          <h3>Sistem Traffic Light Berbasis FPGA</h3>
+          <div class="project-stack">VHDL • Xilinx ISE • FPGA • FSM</div>
+          <p>Pengendalian lampu lalu lintas berbasis Finite State Machine dengan pembagi frekuensi clock.</p>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-image-wrap"><img src="11 Thelove.id.jpeg" alt="Ilustrasi Sistem Monitoring &amp; Pemutar Musik Arduino" class="project-image"></div>
+        <div class="project-body">
+          <div class="project-number">11</div>
+          <h3>Sistem Monitoring &amp; Pemutar Musik Arduino</h3>
+          <div class="project-stack">Arduino Uno • DFPlayer Mini • OLED • Push Button</div>
+          <p>Sistem embedded interaktif untuk pemutaran audio dan tampilan informasi melalui OLED.</p>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-image-wrap"><img src="12 Thelove.id.jpeg" alt="Ilustrasi Network Infrastructure &amp; Automation" class="project-image"></div>
+        <div class="project-body">
+          <div class="project-number">12</div>
+          <h3>Network Infrastructure &amp; Automation</h3>
+          <div class="project-stack">Cisco • OSPF • BGP • ACL • DHCP • Python • GNS3 • OVS</div>
+          <p>Perancangan routing, segmentasi, ACL, serta eksperimen network automation menggunakan Python/Paramiko.</p>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-image-wrap"><img src="13 Thelove.id.jpeg" alt="Ilustrasi CAKSA Autonomous Drone System" class="project-image"></div>
+        <div class="project-body">
+          <div class="project-number">13</div>
+          <h3>CAKSA Autonomous Drone System</h3>
+          <div class="project-stack">ESP32 • PPM • Servo • Stepper • Voice • GCS • Autonomous</div>
+          <p>Kontribusi pada autonomous drone CAKSA: PPM encoder, servo multiplexer, voice recognition, GCS, stepper, dan closed-loop control.</p>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-image-wrap"><img src="14 Thelove.id.jpeg" alt="Ilustrasi Drone Flight Controller &amp; Avionics Integration" class="project-image"></div>
+        <div class="project-body">
+          <div class="project-number">14</div>
+          <h3>Drone Flight Controller &amp; Avionics Integration</h3>
+          <div class="project-stack">Betaflight • STM32 • SEQURE H743 V2 • ELRS • VTX • Camera • Servo</div>
+          <p>Integrasi flight controller, konfigurasi Betaflight, wiring avionics, ELRS UART, dan dokumentasi CLI.</p>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-image-wrap"><img src="15 Thelove.id.jpeg" alt="Ilustrasi Servo Multiplexer PCB Development" class="project-image"></div>
+        <div class="project-body">
+          <div class="project-number">15</div>
+          <h3>Servo Multiplexer PCB Development</h3>
+          <div class="project-stack">PCB Design • Servo • ESP32 • Embedded System • PCB Layout</div>
+          <p>Pengembangan PCB servo multiplexer: custom footprint, wiring path, layer PCB, dan distribusi ground.</p>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-image-wrap"><img src="16 Thelove.id.jpeg" alt="Ilustrasi Payload Controller PCB Development" class="project-image"></div>
+        <div class="project-body">
+          <div class="project-number">16</div>
+          <h3>Payload Controller PCB Development</h3>
+          <div class="project-stack">EasyEDA • ESP32 • Relay • Optocoupler • Step-Down • Servo</div>
+          <p>Perancangan PCB kontrol payload dengan relay, PC817C, S8050, LED indikator, MP1584, servo, ELRS, dan power.</p>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-image-wrap"><img src="17 Thelove.id.jpeg" alt="Ilustrasi Voice &amp; Pedal Control System" class="project-image"></div>
+        <div class="project-body">
+          <div class="project-number">17</div>
+          <h3>Voice &amp; Pedal Control System</h3>
+          <div class="project-stack">ESP32 • Voice Recognition • UART • FTDI • Pedal Switch • PCB</div>
+          <p>Integrasi microphone, sound card, PC, FTDI, ESP32, remote, pedal switch, mode switch, dan PCB controller.</p>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-image-wrap"><img src="18 Thelove.id.jpeg" alt="Ilustrasi Drone Computer Vision &amp; Autonomous Development" class="project-image"></div>
+        <div class="project-body">
+          <div class="project-number">18</div>
+          <h3>Drone Computer Vision &amp; Autonomous Development</h3>
+          <div class="project-stack">Blender • YOLO • Computer Vision • Waypoint • Autonomous</div>
+          <p>Pengembangan waypoint generator, synthetic dataset Blender, training YOLO, obstacle avoidance, dan eksplorasi RDK.</p>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-image-wrap"><img src="19 Thelove.id.jpeg" alt="Ilustrasi RF Communication &amp; Antenna Development" class="project-image"></div>
+        <div class="project-body">
+          <div class="project-number">19</div>
+          <h3>RF Communication &amp; Antenna Development</h3>
+          <div class="project-stack">2.4 GHz • QFH • RHCP • Cloverleaf • RF Communication</div>
+          <p>Riset dan pengembangan antena QFH 2.4 GHz RHCP serta eksplorasi cloverleaf untuk komunikasi drone.</p>
+        </div>
+      </article>
   </div>
 </section>
 
