@@ -291,6 +291,52 @@
 
   footer { padding: 40px 0 80px; color: rgba(255,255,255,0.5); text-align: center; font-size: 14px; }
 
+
+  /* Floating Hire Me */
+  .hire-float {
+    position: fixed; right: 24px; bottom: 28px; z-index: 950;
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 13px 18px; border: 0; border-radius: 999px;
+    background: var(--yellow); color: var(--navy);
+    font: 900 13px/1 'Inter', sans-serif; letter-spacing: .2px;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(0,0,0,.28), 0 6px 18px rgba(255,195,0,.28);
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .hire-float:hover {
+    transform: translateY(-4px) scale(1.02);
+    background: var(--yellow-hover);
+    box-shadow: 0 16px 36px rgba(0,0,0,.32), 0 8px 24px rgba(255,195,0,.35);
+  }
+  .hire-float .hire-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--navy); box-shadow: 0 0 0 5px rgba(10,25,47,.08);
+  }
+  .hire-panel { margin-top: 20px; display: grid; gap: 10px; }
+  .hire-intro { margin: 0 0 5px; color: var(--text-muted); line-height: 1.65; font-size: 14px; }
+  .hire-contact {
+    display: flex; align-items: center; gap: 12px; padding: 13px 14px;
+    border: 1px solid var(--border); border-radius: 14px;
+    background: var(--white-off); color: var(--navy);
+    transition: transform .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .hire-contact:hover {
+    transform: translateY(-2px); border-color: rgba(255,195,0,.55);
+    background: rgba(255,195,0,.08);
+  }
+  .hire-contact .hire-icon {
+    width: 36px; height: 36px; flex: 0 0 36px;
+    display: grid; place-items: center; border-radius: 11px;
+    background: var(--navy); color: var(--yellow); font-size: 15px; font-weight: 900;
+  }
+  .hire-contact strong { display: block; font-size: 13px; margin-bottom: 2px; }
+  .hire-contact span span { display: block; color: var(--text-muted); font-size: 12px; word-break: break-word; }
+  .hire-note { margin: 5px 0 0; color: var(--text-muted); font-size: 12px; line-height: 1.55; }
+  @media (max-width: 850px) {
+    .hire-float { right: 16px; bottom: 94px; padding: 12px 16px; font-size: 12px; }
+  }
+  @media print { .hire-float { display: none !important; } }
+
   .modal { position: fixed; inset: 0; display: none; place-items: center; background: rgba(10, 25, 47, 0.8); backdrop-filter: blur(8px); z-index: 999; padding: 20px; opacity: 0; transition: opacity 0.3s; }
   .modal.show { display: grid; opacity: 1; }
   .modal-box { width: min(500px, 100%); background: var(--card-bg); border-radius: var(--radius); padding: 32px; box-shadow: 0 24px 50px rgba(0,0,0,0.4); transform: scale(0.9) translateY(20px); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
@@ -316,15 +362,75 @@
     main { padding-top: 40px; }
     body { padding-bottom: 120px; } 
 
-    /* Move Navbar to Bottom */
-    .topbar { top: auto; bottom: 20px; width: calc(100% - 40px); border-radius: 24px; background: rgba(11, 19, 43, 0.95); box-shadow: 0 -10px 40px rgba(0,0,0,0.5); }
-    .nav { padding: 0 10px; justify-content: center; height: 64px; }
-    .brand, .nav > .btn { display: none; } 
-    .navlinks { width: 100%; justify-content: space-around; gap: 0; }
-    .navlinks a { flex: 1; text-align: center; padding: 12px 0; font-size: 12px; font-weight: 700; border-radius: 16px; }
-    .navlinks a::before { top: auto; bottom: 6px; width: 0; height: 4px; border-radius: 4px; }
-    .navlinks a:hover { color: var(--yellow); }
-    .navlinks a:hover::before { width: 20px; }
+    /* Mobile Floating Navigation Dock */
+    .topbar {
+      top: auto;
+      bottom: 18px;
+      width: calc(100% - 28px);
+      max-width: 520px;
+      border-radius: 22px;
+      background: rgba(10, 25, 47, 0.92);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.42);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      height: 62px;
+      padding: 7px;
+      justify-content: center;
+    }
+
+    .brand, .nav > .btn { display: none; }
+
+    .navlinks {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 5px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 0;
+    }
+
+    .navlinks::-webkit-scrollbar { display: none; }
+
+    .navlinks a {
+      flex: 0 0 auto;
+      min-width: max-content;
+      text-align: center;
+      padding: 11px 13px;
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 800;
+      color: rgba(255,255,255,0.82);
+      border-radius: 15px;
+      white-space: nowrap;
+    }
+
+    .navlinks a::before {
+      top: 0;
+      bottom: auto;
+      left: 50%;
+      width: 0;
+      height: 100%;
+      border-radius: 15px;
+    }
+
+    .navlinks a:hover { color: var(--navy); }
+    .navlinks a:hover::before { width: 100%; }
+
+    .navlinks a.active {
+      color: var(--navy);
+      background: var(--yellow);
+      box-shadow: 0 5px 14px rgba(255,195,0,0.25);
+    }
+
+    .navlinks a.active::before { width: 100%; }
   }
 
   /* Print Styling */
@@ -379,10 +485,6 @@
     the thing that matters most is working together”
   </p>
 </div>
-<P></P>
-    <div class="actions">
-      <button class="btn primary" onclick="openModal('contact')">Contact Person</button>
-    </div>
   </div>
   <aside class="card quick">
     <div>
@@ -392,28 +494,15 @@
       <h3>Computer Engineering</h3>
       <p>Student D4 Teknik Komputer Politeknik Elektronika Negeri Surabaya<br>NRP 3224600037</p>
     </div>
-    
-    <!-- KONTAK INTERAKTIF SIDEBAR -->
-    <div class="contact">
-      <a href="mailto:rayrazkam17@gmail.com" class="contact-item">
-        <div> 📩 Email</div><span class="action">Kirim Pesan</span>
-      </a>
-            <a href="https://wa.me/6281331498599" target="_blank" class="contact-item">
-        <div>📞 WhatsApp</div><span class="action">Kirim Pesan</span>
-      </a>
-      <a href="https://github.com/rayrazkam17" target="_blank" class="contact-item">
-        <div>💻 GitHub</div><span class="action">Buka Profil</span>
-      </a>
-      <a href="https://www.linkedin.com/in/r4yraz17/" target="_blank" class="contact-item">
-        <div>🔗 LinkedIn</div><span class="action">Buka Profil</span>
-      </a>
+    <div class="actions">
+      <button class="btn primary" onclick="openModal('contact')">Contact Person</button>
     </div>
   </aside>
 </section>
 
 <section>
   <div class="statgrid">
-    <div class="stat"><b>18</b><span>Area Keahlian Utama</span></div>
+    <div class="stat"><b>17</b><span>Area Keahlian Utama</span></div>
     <div class="stat"><b>30+</b><span>Tools & Software</span></div>
     <div class="stat"><b>2024</b><span>Tahun Masuk PENS</span></div>
   </div>
@@ -806,6 +895,13 @@
   <div class="container">CV · Rayhan Razka Maulidhani 2026</div>
 </footer>
 
+
+<!-- Floating Hire Me -->
+<button class="hire-float" type="button" onclick="openModal('hire')" aria-label="Hire Me — tampilkan informasi kontak">
+  <span class="hire-dot"></span>
+  Hire Me
+</button>
+
 <!-- Modals (Pop up Bar / Box) -->
 <div class="modal" id="modal">
   <div class="modal-box">
@@ -830,6 +926,32 @@ document.querySelectorAll('.skill-item').forEach(item => {
   }
 });
 
+// Highlight the current section in the mobile/desktop navigation.
+const navLinks = [...document.querySelectorAll('.navlinks a')];
+const sectionsForNav = navLinks
+  .map(link => document.querySelector(link.getAttribute('href')))
+  .filter(Boolean);
+
+function updateActiveNav() {
+  const marker = window.scrollY + window.innerHeight * 0.28;
+  let current = sectionsForNav[0];
+
+  sectionsForNav.forEach(section => {
+    if (section.offsetTop <= marker) current = section;
+  });
+
+  navLinks.forEach(link => {
+    link.classList.toggle(
+      'active',
+      link.getAttribute('href') === `#${current.id}`
+    );
+  });
+}
+
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+window.addEventListener('load', updateActiveNav);
+updateActiveNav();
+
 function filterSkills(category, btnElement) {
   document.querySelectorAll('.f-btn').forEach(btn => btn.classList.remove('active'));
   btnElement.classList.add('active');
@@ -846,14 +968,38 @@ function openModal(type){
   if(type === "about"){
     title.textContent = "Profil Rayhan";
     content.innerHTML = "Mahasiswa D4 Teknik Komputer di Politeknik Elektronika Negeri Surabaya. Memiliki kompetensi yang kuat pada pemrograman, embedded system, IoT, elektronika, jaringan, computer vision, dan pengembangan aplikasi. <br><br>Aktif dalam organisasi HMCE serta bergabung dalam Tim Robot PENS CAKSA (bidang UAV).";
-  } else {
-    title.textContent = "Informasi Kontak";
+  } else if(type === "hire"){
+    title.textContent = "Let's Work Together";
     content.innerHTML = `
-      Pilih metode di bawah ini untuk mengirim pesan secara langsung. 
+      <p class="hire-intro">Tertarik bekerja sama, project freelance, kolaborasi, atau ingin berdiskusi tentang teknologi? Hubungi saya melalui salah satu kontak berikut.</p>
+      <div class="hire-panel">
+        <a href="mailto:rayrazkam17@gmail.com" class="hire-contact">
+          <span class="hire-icon">✉</span>
+          <span><strong>Email</strong><span>rayrazkam17@gmail.com</span></span>
+        </a>
+        <a href="https://wa.me/6281331498599" target="_blank" rel="noopener" class="hire-contact">
+          <span class="hire-icon">☎</span>
+          <span><strong>WhatsApp</strong><span>+62 813-3149-8599</span></span>
+        </a>
+        <a href="https://www.linkedin.com/in/r4yraz17/" target="_blank" rel="noopener" class="hire-contact">
+          <span class="hire-icon">in</span>
+          <span><strong>LinkedIn</strong><span>linkedin.com/in/r4yraz17</span></span>
+        </a>
+        <a href="https://github.com/rayrazkam17" target="_blank" rel="noopener" class="hire-contact">
+          <span class="hire-icon">GH</span>
+          <span><strong>GitHub</strong><span>github.com/rayrazkam17</span></span>
+        </a>
+        <p class="hire-note">Terbuka untuk kolaborasi project, embedded system, IoT, software development, computer vision, dan bidang terkait.</p>
+      </div>
+    `;
+  } else {
+    title.textContent = "Contact Me.";
+    content.innerHTML = `
+      Let's Work Together 
       <div class="modal-actions">
         <a href="mailto:rayrazkam17@gmail.com" class="btn primary modal-btn">📧 Email</a>
         <a href="https://wa.me/6281331498599" target="_blank" class="modal-btn btn-wa">💬 WhatsApp</a>
-        <a href="https://github.com/rayrazkam17" target="_blank" class="modal-btn" style="background:#333;color:white;">💻 GitHub</a>
+        <a href="https://www.instagram.com/r.rayhanz_?igsi=MWpzbzg2YXpkYmhidQ==" target="_blank" class="modal-btn" style="background:#833AB4;color:white;">📸 Instagram</a>
         <a href="https://www.linkedin.com/in/r4yraz17/" target="_blank" class="modal-btn" style="background:#0077B5;color:white;">🔗 LinkedIn</a>
       </div>
     `;
